@@ -1,0 +1,5 @@
+; Format: "user" "password or SCRAM secret". Generate the SCRAM lines from the database:
+;   SELECT format('"%s" "%s"', rolname, rolpassword) FROM pg_authid WHERE rolname IN (...);
+; Never commit real secrets.
+"postgres" "pw"
+"api_user" "api-pw"

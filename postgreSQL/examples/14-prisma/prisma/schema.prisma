@@ -1,0 +1,71 @@
+// The same shop as chapter 13, described as Prisma models.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  pending
+  paid
+  shipped
+  cancelled
+
+  @@map("order_status")
+}
+
+model Customer {
+  id        BigInt   @id @default(autoincrement())
+  email     String   @unique
+  fullName  String   @map("full_name")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  orders    Order[]
+
+  @@map("customers")
+}
+
+model Product {
+  id         BigInt      @id @default(autoincrement())
+  sku        String      @unique
+  name       String
+  price      Decimal     @db.Decimal(10, 2)
+  stock      Int         @default(0)
+  tags       String[]    @default([])
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+  orderItems OrderItem[]
+
+  @@index([createdAt(sort: Desc), id(sort: Desc)])
+  // Created by a hand-written migration; declared here so Prisma does not drop it.
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "products_name_trgm_idx")
+  @@map("products")
+}
+
+model Order {
+  id         BigInt      @id @default(autoincrement())
+  customerId BigInt      @map("customer_id")
+  status     OrderStatus @default(pending)
+  placedAt   DateTime    @default(now()) @map("placed_at") @db.Timestamptz
+  customer   Customer    @relation(fields: [customerId], references: [id])
+  items      OrderItem[]
+
+  @@index([customerId, placedAt(sort: Desc)])
+  @@map("orders")
+}
+
+model OrderItem {
+  orderId   BigInt  @map("order_id")
+  productId BigInt  @map("product_id")
+  quantity  Int
+  unitPrice Decimal @map("unit_price") @db.Decimal(10, 2)
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@id([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
+}
