@@ -1,0 +1,16 @@
+{
+  "name": "shop-advanced",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chapter 08: queues, caching, real-time, idempotency, retries and circuit breakers",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test --test-concurrency=1" },
+  "dependencies": {
+    "bullmq": "6.7.10",
+    "express": "5.3.0",
+    "ioredis": "6.1.0",
+    "pg": "8.23.1",
+    "ws": "8.23.0"
+  }
+}

@@ -1,0 +1,14 @@
+# Everything not needed to build the image. Smaller build context, faster builds, no secrets in layers.
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.git
+.github
+test
+demos
+deploy
+reports
+Dockerfile*
+*.md

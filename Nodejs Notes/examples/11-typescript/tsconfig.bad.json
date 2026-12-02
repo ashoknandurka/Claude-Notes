@@ -1,0 +1,5 @@
+{
+  // Type-checks the deliberately broken files in bad/ (excluded from the normal check).
+  "extends": "./tsconfig.json",
+  "include": ["bad", "src"]
+}

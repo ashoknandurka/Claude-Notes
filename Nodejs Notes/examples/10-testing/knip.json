@@ -1,0 +1,5 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/app.js", "vitest.weak.config.js", "stryker*.json"],
+  "ignore": ["bad/**"]
+}

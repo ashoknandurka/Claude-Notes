@@ -1,0 +1,9 @@
+# Local services for this chapter: docker compose up -d
+services:
+  redis:
+    image: redis:8.6
+    ports: ['6379:6379']
+  postgres:
+    image: postgres:17
+    environment: { POSTGRES_USER: dev, POSTGRES_PASSWORD: dev, POSTGRES_DB: shop }
+    ports: ['5432:5432']

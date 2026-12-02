@@ -1,0 +1,50 @@
+{
+  "name": "shop-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chapter 10: testing and code quality",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/node/**/*.test.js\" \"test/api/**/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"test/integration/**/*.test.js\"",
+    "test:vitest": "vitest run",
+    "test:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 \"test/node/**/*.test.js\" \"test/api/**/*.test.js\"",
+    "mutation": "stryker run",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "deps:unused": "knip"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@jest/globals": "30.5.2",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@vitest/coverage-v8": "5.1.1",
+    "eslint": "10.15.0",
+    "eslint-plugin-n": "18.5.0",
+    "globals": "17.14.0",
+    "jest": "30.5.2",
+    "knip": "6.48.0",
+    "prettier": "3.10.1",
+    "supertest": "7.3.2",
+    "vitest": "5.1.1"
+  },
+  "jest": {
+    "testMatch": [
+      "**/test/jest/**/*.test.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/.stryker-tmp/"
+    ],
+    "transform": {}
+  }
+}

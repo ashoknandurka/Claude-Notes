@@ -1,0 +1,10 @@
+{
+  "name": "cheat-sheet-snippets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chapter 14: every snippet in the cheat sheet, runnable",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "express": "5.3.0", "zod": "4.6.7" }
+}

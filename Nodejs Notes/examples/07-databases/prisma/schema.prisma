@@ -1,0 +1,49 @@
+// file: prisma/schema.prisma
+// Prisma models for the tables created by migrations/*.sql. Here the SQL migrations own the schema;
+// Prisma only generates a typed client. (Alternatively, Prisma Migrate can own it. Pick one.)
+generator client {
+  provider             = "prisma-client"
+  output               = "../src/generated/prisma"
+  importFileExtension  = "ts"          // so that Node can run the generated TypeScript directly
+  previewFeatures      = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id           BigInt      @id @default(autoincrement())
+  name         String
+  priceInCents Int         @map("price_in_cents")
+  category     String
+  stock        Int         @default(0)
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  orderItems   OrderItem[]
+
+  @@map("products")
+}
+
+model Order {
+  id           BigInt      @id @default(autoincrement())
+  userId       BigInt      @map("user_id")
+  totalInCents Int         @map("total_in_cents")
+  status       String      @default("pending")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  items        OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  orderId      BigInt  @map("order_id")
+  productId    BigInt  @map("product_id")
+  name         String
+  priceInCents Int     @map("price_in_cents")
+  quantity     Int
+  order        Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product @relation(fields: [productId], references: [id])
+
+  @@id([orderId, productId])
+  @@map("order_items")
+}

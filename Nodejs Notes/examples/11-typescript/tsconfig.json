@@ -1,0 +1,23 @@
+{
+  // Type checking for development and CI. Node runs the .ts files directly (type stripping), so nothing is emitted here.
+  "compilerOptions": {
+    "target": "es2024",                       // what Node 24+ supports natively
+    "module": "nodenext",                     // follow Node's rules: "type": "module", exports maps, extensions
+    "types": ["node"],                        // TypeScript 6 and 7 include no @types packages unless listed
+    "lib": ["es2024"],
+
+    "strict": true,                           // all strict checks (the default in TypeScript 6+, stated anyway)
+    "noUncheckedIndexedAccess": true,         // array[i] and record[key] may be undefined
+    "exactOptionalPropertyTypes": true,       // { a?: string } does not accept { a: undefined }
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+
+    "erasableSyntaxOnly": true,               // forbid enum, namespace, parameter properties: Node cannot strip them
+    "verbatimModuleSyntax": true,             // type-only imports must say `import type`, so stripping removes them
+    "allowImportingTsExtensions": true,       // import './x.ts', as Node requires when running TypeScript directly
+    "noEmit": true,
+    "skipLibCheck": true                      // do not type-check node_modules' .d.ts files
+  },
+  "include": ["src", "test"]
+}

@@ -1,0 +1,31 @@
+# file: deploy/shop-api.service    Running without containers: systemd supervises the process.
+# Install: sudo cp deploy/shop-api.service /etc/systemd/system/ && sudo systemctl enable --now shop-api
+[Unit]
+Description=Shop API (Node.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=shop
+WorkingDirectory=/opt/shop-api/current
+ExecStart=/usr/bin/node src/server.js
+Environment=NODE_ENV=production PORT=3000
+EnvironmentFile=/etc/shop-api/env
+# Secrets as files in /run/credentials/<unit>/, readable only by this service (systemd 250+ also offers %d for that path):
+LoadCredential=jwt_secret:/etc/shop-api/jwt_secret
+Environment=JWT_SECRET_FILE=/run/credentials/shop-api.service/jwt_secret
+Restart=on-failure
+RestartSec=2
+# Stop restarting on an invalid configuration (exit 78): restarting will not fix it.
+RestartPreventExitStatus=78
+KillSignal=SIGTERM
+TimeoutStopSec=30
+MemoryMax=512M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

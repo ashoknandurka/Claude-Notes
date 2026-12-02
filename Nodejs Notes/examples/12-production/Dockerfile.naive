@@ -1,0 +1,6 @@
+# file: Dockerfile.naive   The common first attempt, for comparison only. Do not use.
+FROM node:26
+WORKDIR /app
+COPY . .
+RUN npm install
+CMD npm start

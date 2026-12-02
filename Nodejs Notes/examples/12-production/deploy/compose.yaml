@@ -1,0 +1,26 @@
+# file: deploy/compose.yaml    One production-like instance on a single host: docker compose -f deploy/compose.yaml up -d --wait
+services:
+  api:
+    image: shop-api:1.4.0
+    restart: unless-stopped                    # restart after a crash or a host reboot
+    ports: ['127.0.0.1:3000:3000']             # only reachable through a reverse proxy on this host
+    environment:
+      DATABASE_URL: postgres://shop@db.internal:5432/shop
+      JWT_SECRET_FILE: /run/secrets/jwt_secret # read by src/config.js; the value never appears in `docker inspect`
+      TRUST_PROXY: '1'
+      LOG_LEVEL: info
+    secrets: [jwt_secret]
+    init: true                                 # tini as PID 1: forwards signals, reaps zombie processes
+    stop_grace_period: 30s                     # must be longer than SHUTDOWN_TIMEOUT_MS (25 s)
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 512m                            # V8 sizes its heap from this (section 12.10)
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '5' } # without this, the log file grows until the disk is full
+secrets:
+  jwt_secret:
+    file: ./secrets/jwt_secret                 # on a real host: created by your provisioning, mode 0400, never committed

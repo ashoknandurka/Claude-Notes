@@ -1,0 +1,17 @@
+# file: lb/compose.yaml      Two instances behind nginx: docker compose -f lb/compose.yaml up
+services:
+  app1: &app
+    image: node:26-bookworm-slim
+    working_dir: /app
+    command: node src/server.js
+    volumes: ['..:/app:ro']
+    environment: { PORT: '3000', INSTANCE: app1, LOG_LEVEL: warn, READINESS_DELAY_MS: '2000' }
+    stop_grace_period: 30s             # time between SIGTERM and SIGKILL; must exceed the shutdown timeout
+  app2:
+    <<: *app
+    environment: { PORT: '3000', INSTANCE: app2, LOG_LEVEL: warn, READINESS_DELAY_MS: '2000' }
+  nginx:
+    image: nginx:1.29-alpine
+    volumes: ['./nginx.conf:/etc/nginx/nginx.conf:ro']
+    ports: ['8080:80']
+    depends_on: [app1, app2]

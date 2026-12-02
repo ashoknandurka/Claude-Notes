@@ -1,0 +1,14 @@
+{
+  // Production build: compile src to dist/*.js. Imports written as './x.ts' are rewritten to './x.js'.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true,                        // stack traces point at the .ts source with --enable-source-maps
+    "declaration": false
+  },
+  "include": ["src"]
+}
